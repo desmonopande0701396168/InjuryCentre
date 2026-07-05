@@ -1,0 +1,348 @@
+/* =========================
+   RESET & BASE
+========================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================
+   NEW FONT SYSTEM
+========================= */
+
+body {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  color: #000;
+  background-color: #7fa728;
+}
+
+/* Headings */
+h1, h2, h3 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Links */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* =========================
+   COLORS
+========================= */
+:root {
+  --deep-teal: #006666;
+  --light-teal: #66cccc;
+  --Black: black;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  z-index: 999;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+}
+
+.nav-links li {
+  margin-left: 20px;
+}
+
+.nav-links li a {
+  padding: 8px 12px;
+  transition: 0.3s;
+}
+
+.nav-links li a:hover {
+  background: var(--light-teal);
+  border-radius: 4px;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+  background-size: cover;
+  background-position: center;
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+section {
+  padding: 50px 20px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: var(--lime-green);
+  color: #fff;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+/* =========================
+   ABOUT US SLIDESHOW (FIXED)
+========================= */
+.about-image {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  height: 400px;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.about-image .slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out;
+}
+
+.about-image .slide.active {
+  opacity: 1;
+}
+
+/* =========================
+   ABOUT US TEXT STYLING
+========================= */
+
+/* =========================
+   HEADINGS (e.g., h1, h2, h3) */
+h1, h2, h3 {
+  color: black; !important;
+  font-weight: 700 !important;
+}
+
+.about-section p {
+  color: whitesmoke; !important;
+  font-weight: 200 !important;
+}
+/* =========================
+   GRID
+========================= */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+/* =========================
+   CONTACT FORM
+========================= */
+.contact-form {
+  max-width: 600px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* =========================
+   INJURY COLLAPSIBLE
+========================= */
+.injury-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+}
+
+.injury-content.active {
+  max-height: 2000px;
+  padding: 10px;
+}
+
+/* =========================
+   MOBILE MENU
+========================= */
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background: #fff;
+    flex-direction: column;
+    width: 200px;
+    display: none;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+.about-content {
+  display: flex;
+  flex-wrap: wrap; /* allows responsiveness */
+  gap: 20px; /* space between text and images */
+  align-items: flex-start; /* aligns items at the top */
+}
+
+.about-text {
+  flex: 1; /* takes available space */
+  min-width: 300px; /* ensures responsiveness */
+}
+
+.about-images {
+  flex: 1;
+  min-width: 300px;
+}
+
+/* Container for the card grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px; /* Adjust spacing as needed */
+  margin: 20px 0; /* Optional margin around the grid */
+}
+
+/* Style for each card */
+.card {
+  background-color: #fff; /* Or your background color */
+  border-radius: 8px; /* Rounded corners */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.card img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 1.2em;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.card p {
+  font-size: 0.95em;
+  text-align: center;
+  color: #555; /* Adjust based on your color scheme */
+}
+
+/* Container for each card with hover reveal */
+.card-wrapper {
+  max-width: 900px;
+  margin: 20px auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  background-color: #fff;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* The visible part of the card (title and arrow) */
+.card {
+  padding: 20px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+/* Arrow indicator */
+.arrow-down {
+  font-size: 20px;
+  transition: transform 0.3s ease;
+}
+
+/* Hidden content that appears on hover */
+.card-info {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, padding 0.3s ease;
+  padding: 0 20px;
+  background-color: #f9f9f9;
+}
+
+/* When hovering over the wrapper, reveal the hidden content and rotate arrow */
+.card-wrapper:hover .card-info {
+  max-height: 200px; /* adjust as needed for content size */
+  padding: 10px 20px;
+}
+
+.card-wrapper:hover .arrow-down {
+  transform: rotate(180deg);
+}
